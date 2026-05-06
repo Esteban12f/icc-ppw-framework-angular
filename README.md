@@ -1,59 +1,135 @@
-# PpwAngular21
+# PPW Angular 21
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.6.
+## Descripción del Proyecto
 
-## Development server
+Se desarrolló una aplicación base utilizando Angular 21 con el objetivo de establecer una estructura inicial limpia, escalable y mantenible.
+Este proyecto servirá como punto de partida para el desarrollo incremental de futuros módulos.
 
-To start a local development server, run:
+---
 
+## Objetivos
+
+Implementar un proyecto Angular funcional que:
+
+- Permita la navegación mediante routing
+- Tenga una estructura organizada basada en features
+- Sirva como base para futuras ampliaciones sin rehacer la configuración inicial
+
+---
+
+## Archivos modificados
+
+Los siguientes archivos fueron modificados con el objetivo de crear una `home-page` básica.
 ```bash
-ng serve
+src/
+ └── app/
+     ├── app.config.ts
+     ├── app.routes.ts
+     ├── app.ts
+     └── features/
+         └── home/
+             └── pages/
+                 └── home-page.ts
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+La carpeta `features/` permite organizar el proyecto por módulos funcionales, evitando el crecimiento desordenado.
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Tecnologías Utilizadas
 
-```bash
-ng generate component component-name
-```
+- Angular 21
+- TypeScript
+- SCSS
+- Node.js
+- PNPM
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## Instalación y Ejecución
 
-## Building
+### Requisitos previos
 
-To build the project run:
+- Node.js versión 18 o superior
+- PNPM instalado globalmente
+- Angular CLI versión 21 o superior
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### Pasos para ejecutar el proyecto
 
 ```bash
-ng test
+pnpm install
+pnpm start
 ```
 
-## Running end-to-end tests
+Luego abrir en el navegador:
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+```
+http://localhost:4200
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+---
 
-## Additional Resources
+## Configuración de Rutas
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Se implementó un sistema de routing básico:
+
+```typescript
+import { Routes } from '@angular/router';
+import { HomePage } from './features/home/pages/home-page';
+
+export const routes: Routes = [
+  {
+    path: '',
+    component: HomePage,
+  },
+  {
+    path: '**',
+    redirectTo: '',
+  },
+];
+```
+
+- `/` → Página principal (HomePage)
+- `**` → Redirección a la página principal
+
+Esto evita errores al ingresar rutas inexistentes.
+
+---
+
+## Resultado Esperado
+
+La aplicación muestra una página inicial personalizada con el siguiente contenido:
+
+- **Título:** PPW Angular 21
+- **Descripción:** Proyecto incremental listo para crecer
+
+---
+
+## Evidencias
+
+### 1. Versión de Angular CLI
+<p align="center"> <img src="evidencias/assets/01-ng-version.png" alt="ng version" width="700"> </p>
+
+### 2. Creación del proyecto con Angular CLI
+<p align="center"> <img src="evidencias/assets/01-ng-new.png" alt="ng new" width="700"> </p>
+
+### 3. Página inicial por defecto de Angular
+<p align="center"> <img src="evidencias/assets/01-app-inicio.png" alt="app inicio" width="700"> </p>
+
+### 4. Página HomePage personalizada
+<p align="center"> <img src="evidencias/assets/01-home-page.png" alt="home page" width="700"> </p>
+
+## Validaciones Realizadas
+
+- Angular CLI instalado correctamente
+- Proyecto creado sin errores
+- Aplicación ejecutándose en localhost
+- Routing funcionando correctamente
+- Página de bienvenida reemplazada exitosamente
+
+---
+
+## Conclusión
+
+Se logró establecer una base sólida para el desarrollo de aplicaciones con Angular, aplicando buenas prácticas de organización y configuración inicial.
+Esta estructura permitirá escalar el proyecto de forma ordenada en los siguientes módulos.
