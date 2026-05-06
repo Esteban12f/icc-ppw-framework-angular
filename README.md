@@ -16,6 +16,7 @@ Implementar un proyecto Angular funcional que:
 - Sirva como base para futuras ampliaciones sin rehacer la configuración inicial
 
 ---
+# Práctica 1
 
 ## Archivos modificados
 
@@ -133,3 +134,59 @@ La aplicación muestra una página inicial personalizada con el siguiente conten
 
 Se logró establecer una base sólida para el desarrollo de aplicaciones con Angular, aplicando buenas prácticas de organización y configuración inicial.
 Esta estructura permitirá escalar el proyecto de forma ordenada en los siguientes módulos.
+
+---
+
+# Práctica 02: Fundamentos de Angular
+## Descripción
+
+En esta práctica se extendió el proyecto base mediante la creación de una nueva feature llamada profile, aplicando conceptos modernos de Angular como signals, computed y control de flujo declarativo.
+
+## Objetivos
+- Implementar componentes standalone
+- Manejar estado con signals
+- Usar propiedades derivadas con computed
+- Aplicar control de flujo moderno (@if, @for, @switch)
+- Mantener organización por features
+
+## Archivos añadidos
+```bash
+src/
+ └── app/
+     └── features/
+         └── profile/
+             └── pages/
+                 ├── profile-page.ts
+                 └── profile-page.html
+```
+
+## Funcionalidades implementadas
+- Visualización de datos personales dinámicos
+- Actualización de datos mediante interacción
+- Renderizado de lista de habilidades
+- Clasificación de edad con lógica condicional
+
+## Resultado esperado
+En la ruta /profile se muestra:
+
+- Nombre completo dinámico
+- Edad actualizable
+- Lista de habilidades
+- Categoría de edad
+- Botón funcional
+
+## Evidencia
+### Página Profile funcionando:
+<p align="center"> <img src="evidencias/assets/02-profile-page.png" alt="profile" width="700"> </p>
+
+## Validaciones
+- Ruta `/profile` funcional
+- Datos reactivos con signals
+- Uso correcto de `@if`, `@for` y `@switch`
+- No uso de `*ngIf` ni `*ngFor`
+
+## Conclusión
+
+Se implementaron correctamente los fundamentos modernos de Angular, logrando una interfaz dinámica y reactiva.
+El proyecto mantiene una estructura escalable y preparada para futuras funcionalidades.
+
